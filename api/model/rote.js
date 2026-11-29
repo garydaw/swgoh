@@ -1014,6 +1014,7 @@ rote.getAllyDeployments = async (phase, ally_code) => {
 
   sql = `
     SELECT
+        u.base_id,
         rp.path,
         rp.planet,
         ro.operation,
@@ -1029,7 +1030,56 @@ rote.getAllyDeployments = async (phase, ally_code) => {
       ORDER BY rp.path, ro.operation, u.character_name
   `;
 
-  return await runSQL(sql, [ally_code, ...latestPlanets]);
+  const deployments = await runSQL(sql, [ally_code, ...latestPlanets]);
+  
+  let and = ""
+  if(deployments.length > 0)
+  {
+    and = " AND u.base_id NOT IN (" + deployments.map(() => '?').join(',') + ") "
+  }
+
+  const baseIds = deployments.map((row) => row.base_id);
+
+  sql = `SELECT rp.path,
+                rp.planet,
+                ro.operation,
+                u.character_name,
+                COUNT(*) AS required,  
+        (SELECT COUNT(*) AS c  
+        FROM player_unit pu  
+        INNER JOIN unit u  
+        	ON u.base_id = pu.base_id  
+        WHERE pu.rarity = 7  
+        AND pu.base_id = ro.base_id   
+        AND (  
+        	(u.combat_type = 1 AND ro.relic_level <= pu.relic_tier - 2)  
+        	OR u.combat_type = 2  
+        )) AS actual  
+        FROM rote_operation ro  
+        INNER JOIN unit u 
+        	ON u.base_id = ro.base_id 
+        INNER JOIN rote_planets rp
+          ON rp.path = ro.path
+          AND rp.phase = ro.phase
+        INNER JOIN player_unit pu2
+          ON pu2.base_id = ro.base_id
+          AND (  
+            (u.combat_type = 1 AND ro.relic_level <= pu2.relic_tier - 2)  
+            OR u.combat_type = 2  
+          )
+          AND pu2.ally_code = ?
+        WHERE rp.planet IN (${latestPlanets.map(() => '?').join(',')})
+        ${and}
+        GROUP BY rp.path,
+                rp.planet,
+                ro.operation,
+                u.character_name
+        ORDER BY actual - COUNT(*), u.character_name 
+        LIMIT 5 `;
+
+    const others = await runSQL(sql, [ally_code, ...latestPlanets, ...baseIds]);
+
+    return {deployments:deployments, others:others};
 };
 
 export default rote;

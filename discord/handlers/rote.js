@@ -49,7 +49,7 @@ export async function handleRoteInteraction(interaction) {
         return;
       }
 
-      const embed = createDeploymentEmbed(deployments.deployments);
+      const embed = createDeploymentEmbed(deployments.deployments, deployments.others);
 
       await interaction.reply({
           embeds: [embed],
@@ -57,32 +57,50 @@ export async function handleRoteInteraction(interaction) {
       });
     }
 
-  function createDeploymentEmbed(deployments) {
-    const paths = {
-        dark: { name: '🌑 Dark Side', operations: {} },
-        light: { name: '🌟 Light Side', operations: {} },
-        neutral: { name: '⚖️ Neutral', operations: {} }
-    };
+  
+    function createDeploymentEmbed(deployments, others) {
+        const createPaths = () => ({
+            dark: { name: '🌑 Dark Side', operations: {} },
+            light: { name: '🌟 Light Side', operations: {} },
+            neutral: { name: '⚖️ Neutral', operations: {} }
+        });
 
-    for (const deployment of deployments) {
-        const { path, planet, operation, character_name } = deployment;
+        const paths = createPaths();
+        const extraPaths = createPaths();
 
-        if (!paths[path]) continue;
+        // Group deployments
+        for (const deployment of deployments) {
+            const { path, planet, operation, character_name } = deployment;
 
-        paths[path].planet = planet;
+            if (!paths[path]) continue;
 
-        if (!paths[path].operations[operation]) {
-            paths[path].operations[operation] = [];
+            paths[path].planet = planet;
+
+            if (!paths[path].operations[operation]) {
+                paths[path].operations[operation] = [];
+            }
+
+            paths[path].operations[operation].push(character_name);
         }
 
-        paths[path].operations[operation].push(character_name);
-    }
+        // Group optional extras
+        for (const extra of others) {
+            const { path, planet, operation, character_name } = extra;
 
-    const embed = new EmbedBuilder()
-        .setColor(0x5865F2)
-        .setTitle('Your ROTE Deployments')
-        .setDescription(
-            Object.values(paths)
+            if (!extraPaths[path]) continue;
+
+            extraPaths[path].planet = planet;
+
+            if (!extraPaths[path].operations[operation]) {
+                extraPaths[path].operations[operation] = [];
+            }
+
+            extraPaths[path].operations[operation].push(character_name);
+        }
+
+        // Format grouped paths into embed text
+        const formatPaths = (groupedPaths) =>
+            Object.values(groupedPaths)
                 .filter(group => Object.keys(group.operations).length > 0)
                 .map(group => {
                     const operationText = Object.entries(group.operations)
@@ -95,14 +113,27 @@ export async function handleRoteInteraction(interaction) {
 
                     return `**${group.name} – ${group.planet}**\n${operationText}`;
                 })
-                .join('\n\n')
-        )
-        .setFooter({
-            text: `Total deployments: ${deployments.length}`
-        });
+                .join('\n\n');
 
-    return embed;
-  }
+        const deploymentText = formatPaths(paths);
+        const extrasText = formatPaths(extraPaths);
+
+        const embed = new EmbedBuilder()
+            .setColor(0x5865F2)
+            .setTitle('Your ROTE Deployments')
+            .setDescription(
+                [
+                    deploymentText,
+                    extrasText ? '\n**Where we might be short**\n' + extrasText : ''
+                ].filter(Boolean).join('\n\n')
+            )
+            .setFooter({
+                text: `Total deployments: ${deployments.length} | Optional extras: ${others.length}`
+            });
+
+        return embed;
+    }
+
 
 
     

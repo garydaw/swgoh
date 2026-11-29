@@ -7,7 +7,7 @@ players.getGuildMembers = async (ally_code) => {
 
     
     let sql = "";
-    sql += "SELECT p.ally_code, p.ally_name, p.access ";
+    sql += "SELECT p.ally_code, p.ally_name, p.access, p.discord_id, p.character_galactic_power + p.ship_galactic_power as gp ";
     sql += "FROM player p ";
     sql += "WHERE p.guild_id = ( SELECT guild_id FROM player WHERE ally_code = ?) ";
 

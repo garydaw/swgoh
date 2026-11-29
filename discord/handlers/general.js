@@ -177,7 +177,8 @@ async function showPlayerMatches(interaction, result) {
 
   await interaction.reply({
     content: 'We found the following possible matches based on your display name/response. Please select your account from the list below:',
-    components: [row]
+    components: [row],
+    flags: MessageFlags.Ephemeral
   });
 }
 
@@ -207,20 +208,6 @@ async function checkPlayer(interaction, userId, userName, allowModal = true) {
 }
 
 async function showHelp(interaction) {
-    /*await interaction.reply({
-    content: `
-    General
-    bot_help - You are here already!
-    link_account - Link your discord account to your SWGOH account, this will allow you to get better help from me!
-    vader - Summon the Dark Lord, no not Voldemort!
-    yoda - Looking? Found someone, you have, I would say, hmmm?
-    RotE
-    rote_op_units - Find who has the required units
-    rote_my_ops - List your operation deployments for this phase.
-    `,
-    flags: MessageFlags.Ephemeral
-  });*/
-
 
   const helpEmbed = new EmbedBuilder()
     .setColor(0x3498DB)

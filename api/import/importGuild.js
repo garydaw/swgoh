@@ -48,7 +48,7 @@ async function importGuild(guildId) {
 
     // reassign rote
     await roteReassign();
-    
+
     return returnMessage;
 }
 
@@ -56,8 +56,8 @@ async function roteReassign() {
 
     const planets = await rote.getPlanets();
     for (const [path, planetList] of Object.entries(planets)) {
-        for (const planet of planetList) {
-            await rote.allocateOperations(path, planet);
+        for (let p = 1; p  <= planetList.length; p++) {
+            await rote.allocateOperations(path, p);
         }
     }
     

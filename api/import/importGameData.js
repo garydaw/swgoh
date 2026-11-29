@@ -32,9 +32,9 @@ async function importGameData(options = {}) {
 
     if(forceUnitRefresh || !isGameDataLatest.isLatest) {
 
-        const segmentOne = await comlink.getGameData(gameDataVersion, false, 1);
-        const segmentThree = await comlink.getGameData(gameDataVersion, false, 3);
-        const segmentFour = await comlink.getGameData(gameDataVersion, false, 4);
+        const segmentOne = await getGameDataWithDelay(gameDataVersion, 1);
+        const segmentThree = await getGameDataWithDelay(gameDataVersion, 3);
+        const segmentFour = await getGameDataWithDelay(gameDataVersion, 4);
 
         returnMessage += await importCategory(segmentOne.category);
 
@@ -55,5 +55,14 @@ async function importGameData(options = {}) {
     return returnMessage;
 }
 
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function getGameDataWithDelay(version, segment) {
+    const result = await comlink.getGameData(version, false, segment);
+
+    await delay(2000);
+
+    return result;
+}
 
 export default importGameData;

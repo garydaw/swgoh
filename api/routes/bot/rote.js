@@ -60,9 +60,10 @@ roteRouter.get('/ops/deployments/:phase/:discord_id', async (req, res) => {
         return;
     }
 
-    const deployments = await rote.getAllyDeployments(phase, player.ally_code);
-
-    returnObj.deployments = deployments;
+    const results = await rote.getAllyDeployments(phase, player.ally_code);
+    
+    returnObj.deployments = results.deployments;
+    returnObj.others = results.others;
 
     res.json(returnObj);
 });
