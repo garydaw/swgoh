@@ -426,6 +426,66 @@ rote.getPlanets = async () => {
   return planets;
 }
 
+rote.getPlanetsForPath = async (path) => {
+
+  let sql = "";
+  sql += "SELECT path, phase, planet ";
+  sql += "FROM rote_planets ";
+  sql += "WHERE path = ? ";
+  sql += "ORDER BY path, phase ";
+
+  return await runSQL(sql, [path]);
+
+}
+
+rote.getUnitsForOperation = async (path, planet, operation) => {
+  
+  let sql = "";
+  sql += "SELECT DISTINCT ro.path, ro.phase, rp.planet, ro.operation, "
+  sql += "ro.base_id, u.character_name "
+  sql += "FROM rote_operation ro "
+  sql += "INNER JOIN rote_planets rp "
+  sql += "    ON rp.phase = ro.phase "
+  sql += "    AND rp.path = ro.path "
+  sql += "INNER JOIN unit u "
+  sql += "    ON u.base_id = ro.base_id "
+  sql += "WHERE ro.path = ? ";
+  sql += "AND rp.phase = ? ";
+  sql += "AND ro.operation = ? ";
+  sql += "ORDER BY u.character_name";
+
+  return await runSQL(sql, [path, planet, operation]);
+}
+
+rote.getAlliesForUnits = async (path, planet, operation, units) => {
+
+  let sql = "";
+  sql += "SELECT DISTINCT ro.path, rp.planet, ro.operation, "
+  sql += "u.character_name, IFNULL(p.ally_name, 'No one') AS ally_name "
+  sql += "FROM rote_operation ro "
+  sql += "INNER JOIN rote_planets rp "
+  sql += "    ON rp.phase = ro.phase "
+  sql += "    AND rp.path = ro.path "
+  sql += "INNER JOIN unit u "
+  sql += "    ON u.base_id = ro.base_id "
+  sql += "LEFT OUTER JOIN player_unit pu "
+  sql += "    ON pu.base_id = ro.base_id "
+  sql += "    AND pu.rarity = 7 "
+  sql += "AND (  ";
+  sql += "	(u.combat_type = 1 AND ro.relic_level <= pu.relic_tier - 2)  ";
+  sql += "	OR u.combat_type = 2  ";
+  sql += ") ";
+  sql += "LEFT OUTER JOIN player p "
+  sql += "    ON  pu.ally_code = p.ally_code "
+  sql += "WHERE ro.path = ? ";
+  sql += "AND rp.phase = ? ";
+  sql += "AND ro.operation = ? ";
+  sql += "AND ro.base_id IN (?) ";
+  sql += "ORDER BY u.character_name";
+
+  return await runSQL(sql, [path, planet, operation, units]);
+}
+
 rote.getOperations = async (path, phase) => {
 
   let operations = [];
@@ -908,5 +968,118 @@ rote.getGuildData = async (ally_code) => {
 
   return guildData;
 }
+
+rote.getAllyDeployments = async (phase, ally_code) => {
+
+  let sql = `
+    SELECT rp.phase_${phase} AS phase
+    FROM rote_planner rp
+    WHERE rp.name = 'active'
+  `;
+
+  const rows = await runSQL(sql, []);
+  const phaseData = typeof rows[0].phase === 'string'
+      ? JSON.parse(rows[0].phase)
+      : rows[0].phase;
+
+  const planetData = await runSQL(
+      `SELECT path, phase, planet FROM rote_planets`
+  );
+
+  const activePlanets = Object.entries(phaseData)
+      .filter(([key, data]) => data.deployment > 0)
+      .map(([key, data]) => {
+          const planetName = key.substring(key.indexOf('-') + 1)
+              .replaceAll('-', ' ');
+
+          const planet = planetData.find(p =>
+              p.planet.toLowerCase() === planetName.toLowerCase()
+          );
+
+          return planet ? {
+              path: planet.path,
+              phase: planet.phase,
+              planet: planet.planet
+          } : null;
+      })
+      .filter(Boolean);
+
+  const latestPlanets = Object.values(
+      Object.groupBy(activePlanets, planet => planet.path)
+  ).map(planets =>
+      planets.reduce((latest, current) =>
+          current.phase > latest.phase ? current : latest
+      ).planet
+  );
+
+  sql = `
+    SELECT
+        u.base_id,
+        rp.path,
+        rp.planet,
+        ro.operation,
+        u.character_name
+      FROM rote_operation ro
+      INNER JOIN unit u
+        ON u.base_id = ro.base_id
+      INNER JOIN rote_planets rp
+        ON rp.path = ro.path
+        AND rp.phase = ro.phase
+      WHERE ro.ally_code = ?
+      AND rp.planet IN (${latestPlanets.map(() => '?').join(',')})
+      ORDER BY rp.path, ro.operation, u.character_name
+  `;
+
+  const deployments = await runSQL(sql, [ally_code, ...latestPlanets]);
+  
+  let and = ""
+  if(deployments.length > 0)
+  {
+    and = " AND u.base_id NOT IN (" + deployments.map(() => '?').join(',') + ") "
+  }
+
+  const baseIds = deployments.map((row) => row.base_id);
+
+  sql = `SELECT rp.path,
+                rp.planet,
+                ro.operation,
+                u.character_name,
+                COUNT(*) AS required,  
+        (SELECT COUNT(*) AS c  
+        FROM player_unit pu  
+        INNER JOIN unit u  
+        	ON u.base_id = pu.base_id  
+        WHERE pu.rarity = 7  
+        AND pu.base_id = ro.base_id   
+        AND (  
+        	(u.combat_type = 1 AND ro.relic_level <= pu.relic_tier - 2)  
+        	OR u.combat_type = 2  
+        )) AS actual  
+        FROM rote_operation ro  
+        INNER JOIN unit u 
+        	ON u.base_id = ro.base_id 
+        INNER JOIN rote_planets rp
+          ON rp.path = ro.path
+          AND rp.phase = ro.phase
+        INNER JOIN player_unit pu2
+          ON pu2.base_id = ro.base_id
+          AND (  
+            (u.combat_type = 1 AND ro.relic_level <= pu2.relic_tier - 2)  
+            OR u.combat_type = 2  
+          )
+          AND pu2.ally_code = ?
+        WHERE rp.planet IN (${latestPlanets.map(() => '?').join(',')})
+        ${and}
+        GROUP BY rp.path,
+                rp.planet,
+                ro.operation,
+                u.character_name
+        ORDER BY actual - COUNT(*), u.character_name 
+        LIMIT 5 `;
+
+    const others = await runSQL(sql, [ally_code, ...latestPlanets, ...baseIds]);
+
+    return {deployments:deployments, others:others};
+};
 
 export default rote;

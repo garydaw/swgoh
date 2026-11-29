@@ -65,6 +65,8 @@ export default function UserAdmin() {
             <tr>
               <th scope="col">No.</th>
               <th scope="col">Ally Name</th>
+              <th scope="col">Discord</th>
+              <th scope="col">GP</th>
               <th scope="col">Admin</th>
               <th scope="col">Reset Password</th>
             </tr>
@@ -74,6 +76,11 @@ export default function UserAdmin() {
               <tr key={"ally_"+itemIndex}>
                 <td scope="row">{itemIndex+1}</td>
                 <td>{ally.ally_name}</td>
+                <td>{ally.discord_id
+                    ? <span className="text-success">✔</span>
+                    : <span className="text-danger">✘</span>
+                  }</td>
+                <td>{ally.gp.toLocaleString()}</td>
                 <td>
                   <input
                     className="form-check-input"
