@@ -4,9 +4,28 @@ import { useLoaderData, useRevalidator } from 'react-router';
 import SearchableList from '../components/general/SearchableList';
 import {  useSearchParams } from 'react-router-dom';
 import CharacterImage from '../components/units/CharacterImage';
-import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useAuth } from '../store/useAuth';
+import {
+  MDXEditor,
+  headingsPlugin,
+  listsPlugin,
+  quotePlugin,
+  thematicBreakPlugin,
+  linkPlugin,
+  markdownShortcutPlugin,
+  diffSourcePlugin,
+  DiffSourceToggleWrapper,
+  toolbarPlugin,
+  UndoRedo,
+  BlockTypeSelect,
+  BoldItalicUnderlineToggles,
+  ListsToggle,
+  CreateLink,
+  InsertThematicBreak
+} from '@mdxeditor/editor';
+import '@mdxeditor/editor/style.css'
+import ReactMarkdown from 'react-markdown';
 
 export function journeyLoader({params, request}){
   
@@ -64,9 +83,37 @@ export default function JourneyGuides() {
         </div>
       </div>
       {character.base_id !== "" && <CharacterImage character={character} centreImage="false"/>}
-      {adminMode == false && <div dangerouslySetInnerHTML={{__html: character.guide}}></div>}
+      {adminMode == false &&  <ReactMarkdown>{character.guide}</ReactMarkdown>}
       {adminMode == true && <div className='mt-1'>
-        <ReactQuill theme="snow" value={adminGuide} onChange={setAdminGuide}/>
+        <MDXEditor
+            markdown={adminGuide}
+            onChange={(markdown) => setAdminGuide(markdown)}
+            plugins={[
+              headingsPlugin(),
+              listsPlugin(),
+              quotePlugin(),
+              thematicBreakPlugin(),
+              linkPlugin(),
+              markdownShortcutPlugin(),
+
+              diffSourcePlugin({
+                viewMode: 'rich-text',
+                diffMarkdown: adminGuide
+              }),
+
+              toolbarPlugin({
+                toolbarContents: () => (
+                 <DiffSourceToggleWrapper>
+                    <UndoRedo />
+                    <BlockTypeSelect />
+                    <BoldItalicUnderlineToggles />
+                    <ListsToggle />
+                    <CreateLink />
+                  </DiffSourceToggleWrapper>
+                )
+              })
+            ]}
+          />
         <button className="btn btn-primary mt-1" onClick={saveJourneyGuide}>Save</button>
       </div>}
       
