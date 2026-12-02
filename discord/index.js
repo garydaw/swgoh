@@ -9,6 +9,7 @@ import {
 } from 'discord.js';
 
 import { handleGeneralInteraction } from './handlers/general.js';
+import { handleJourneyGuideInteraction } from './handlers/jounery_guide.js';
 import { handleRoteInteraction } from './handlers/rote.js';
 
 const client = new Client({
@@ -25,6 +26,11 @@ client.on(Events.InteractionCreate, async interaction => {
 
     // General interactions
     if (await handleGeneralInteraction(interaction)) {
+      return;
+    }
+
+    // Journey Guide interactions
+    if (await handleJourneyGuideInteraction(interaction)) {
       return;
     }
 

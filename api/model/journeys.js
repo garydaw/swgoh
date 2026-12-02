@@ -28,6 +28,43 @@ journeys.set = async (data) => {
     await runSQL(sql, [data.base_id, data.guide]);
 
     return;
-} 
+}
+
+journeys.getAvailable = async (index = 0) => {
+
+    let sql = `
+        SELECT COUNT(DISTINCT u.base_id) AS total
+        FROM unit u
+        INNER JOIN journey_guide jg
+            ON jg.base_id = u.base_id
+        WHERE IFNULL(jg.is_current, 1) = 1
+        AND jg.guide IS NOT NULL
+    `;
+
+    const [{ total }] = await runSQL(sql, []);
+
+    sql = `
+        SELECT DISTINCT u.base_id, u.character_name
+        FROM unit u
+        INNER JOIN journey_guide jg
+            ON jg.base_id = u.base_id
+        WHERE IFNULL(jg.is_current, 1) = 1
+        AND jg.guide IS NOT NULL
+        ORDER BY u.character_name
+        LIMIT 24 OFFSET ?
+    `;
+
+    const guides = await runSQL(sql, [index * 24]);
+
+    // Add Other if there are more guides available
+    if (total > (index + 1) * 24) {
+        guides.push({
+            base_id: `OTHER_${index + 1}`,
+            character_name: 'Other'
+        });
+    }
+
+    return guides;
+};
 
 export default journeys;
