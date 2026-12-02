@@ -233,6 +233,13 @@ async function showHelp(interaction) {
         ].join('\n')
       },
       {
+        name: '🧭 Journey Guide Commands',
+        value: [
+          '**`/journey_guide`**',
+          'Help with character journey strategies and tips.'
+        ].join('\n')
+      },
+      {
         name: '🌌 Rise of the Empire (RotE)',
         value: [
           '**`/rote_op_units`**',
