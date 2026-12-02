@@ -10,5 +10,12 @@ journeyGuideRouter.get('', async (req, res) => {
     res.json(guides);
 });
 
+journeyGuideRouter.get('/:base_id', async (req, res) => {
+    const base_id = req.params.base_id;
+    const guide = await journey_guide.getGuide(base_id);
+
+    res.json(guide);
+});
+
 
 export default journeyGuideRouter;

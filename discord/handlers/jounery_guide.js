@@ -28,12 +28,34 @@ export async function handleJourneyGuideInteraction(interaction) {
         flags: MessageFlags.Ephemeral
       });
 
-      const guides = await apiRequest(`/journey_guide`);
-
-      await showJourneyGuideSelectMenu(interaction, guides);
+      await getGuidesFromAPI(interaction, 0);
 
       return true;
     }
+
+    if (
+      interaction.isStringSelectMenu() &&
+      interaction.customId === 'journey_guide_select'
+    ) {
+
+      await interaction.deferReply({
+        flags: MessageFlags.Ephemeral
+      });
+
+      const selectedGuide = interaction.values[0];
+
+      if (selectedGuide.startsWith('OTHER_')) {
+        const page = Number(selectedGuide.split('_')[1]);
+
+        await getGuidesFromAPI(interaction, page);
+      } else {
+
+        await getCharacterGuide(interaction, selectedGuide);
+      }
+
+      return true;
+    }
+    
 
     } catch (error) {
 
@@ -61,6 +83,24 @@ export async function handleJourneyGuideInteraction(interaction) {
   }
 
   return false;
+}
+
+async function getGuidesFromAPI(interaction, page) {
+  const guides = await apiRequest(`/journey_guide?page=${page}`);
+
+  await showJourneyGuideSelectMenu(interaction, guides);
+}
+
+async function getCharacterGuide(interaction, baseId) {
+  const guide = await apiRequest(`/journey_guide/${baseId}`);
+
+  const description = guide.guide.replace(/^#{1,6}\s*/gm, '');
+  const embed = new EmbedBuilder()
+    .setTitle(`${guide.character_name} Journey Guide`)
+    .setDescription(description)
+    .setColor(0x00AE86);
+
+  await interaction.editReply({ embeds: [embed] });
 }
 
 async function showJourneyGuideSelectMenu(interaction, guides) {
