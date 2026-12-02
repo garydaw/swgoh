@@ -67,4 +67,18 @@ journeys.getAvailable = async (index = 0) => {
     return guides;
 };
 
+journeys.getGuide = async (base_id) => {
+
+    let sql = "SELECT u.base_id, jg.guide, u.character_name ";
+    sql += "FROM unit u ";
+    sql += "INNER JOIN journey_guide jg ";
+    sql += " ON jg.base_id = u.base_id ";
+    sql += "WHERE jg.is_current = 1 ";
+    sql += "AND u.base_id = ?";
+
+    const guide = await runSQL(sql, [base_id]);
+    
+    return guide[0];
+}
+
 export default journeys;
