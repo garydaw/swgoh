@@ -1,8 +1,6 @@
 
 import {
   ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
   EmbedBuilder,
   StringSelectMenuBuilder,
   MessageFlags
@@ -76,7 +74,7 @@ export async function handleJourneyGuideInteraction(interaction) {
         });
       }
     } catch (replyError) {
-      console.error('Could not send ROTE error response:', replyError);
+      console.error('Could not send Journey Guide error response:', replyError);
     }
 
     return true;
