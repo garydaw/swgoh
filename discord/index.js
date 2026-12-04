@@ -11,6 +11,7 @@ import {
 import { handleGeneralInteraction } from './handlers/general.js';
 import { handleJourneyGuideInteraction } from './handlers/jounery_guide.js';
 import { handleRoteInteraction } from './handlers/rote.js';
+import { handleTWInteraction } from './handlers/tw.js';
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds]
@@ -36,6 +37,11 @@ client.on(Events.InteractionCreate, async interaction => {
 
     // RotE interactions
     if (await handleRoteInteraction(interaction)) {
+      return;
+    }
+
+    // TW interactions
+    if (await handleTWInteraction(interaction)) {
       return;
     }
 

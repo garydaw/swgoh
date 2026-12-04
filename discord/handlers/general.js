@@ -240,13 +240,20 @@ async function showHelp(interaction) {
         ].join('\n')
       },
       {
-        name: '🌌 Rise of the Empire (RotE)',
+        name: '🌑 Rise of the Empire (RotE)',
         value: [
           '**`/rote_op_units`**',
           'Find out which guild members have the required units for an operation.',
           '',
           '**`/rote_my_ops`**',
           'View your operation deployments for the current phase.'
+        ].join('\n')
+      },
+      {
+        name: '🔫 Territory Wars Commands',
+        value: [
+          '**`/tw_counter`**',
+          'View Territory War counters for different characters.'
         ].join('\n')
       }
     )

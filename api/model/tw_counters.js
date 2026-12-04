@@ -108,4 +108,61 @@ tw_counters.getExcel = async (ally_code) => {
   return workbook;
 }
 
+tw_counters.getAvailable = async (index = 0) => {
+
+    let sql = `
+        SELECT COUNT(DISTINCT u.base_id) AS total
+        FROM unit u 
+        INNER JOIN tw_counters twc 
+          ON twc.base_id = u.base_id 
+        WHERE u.categories LIKE '%Leader%' 
+        AND   IFNULL(twc.is_current,1) = 1 
+        AND   IFNULL(twc.counter, 'No counters available') <> 'No counters available' 
+        AND   IFNULL(twc.counter, 'No counters available') <> '' 
+    `;
+
+    const [{ total }] = await runSQL(sql, []);
+
+    sql = `
+        SELECT DISTINCT u.base_id, u.character_name
+        FROM unit u 
+        INNER JOIN tw_counters twc 
+          ON twc.base_id = u.base_id 
+        WHERE u.categories LIKE '%Leader%' 
+        AND   IFNULL(twc.is_current,1) = 1 
+        AND   IFNULL(twc.counter, 'No counters available') <> 'No counters available' 
+        AND   IFNULL(twc.counter, 'No counters available') <> '' 
+        ORDER BY u.character_name
+        LIMIT 24 OFFSET ?
+    `;
+
+    const counters = await runSQL(sql, [index * 24]);
+
+    // Add Other if there are more guides available
+    if (total > (index + 1) * 24) {
+        counters.push({
+            base_id: `OTHER_${index + 1}`,
+            character_name: 'Other'
+        });
+    }
+
+    return counters;
+};
+
+tw_counters.getCounter = async (base_id) => {
+
+  const sql = `
+        SELECT DISTINCT u.base_id, u.character_name, twc.counter
+        FROM unit u 
+        INNER JOIN tw_counters twc 
+          ON twc.base_id = u.base_id 
+        WHERE IFNULL(twc.is_current,1) = 1 
+        AND u.base_id = ?
+    `;
+
+    const counter = await runSQL(sql, [base_id]);
+    return counter[0];
+}
+
+
 export default tw_counters;
