@@ -4,9 +4,27 @@ import { useLoaderData, useRevalidator } from 'react-router';
 import SearchableList from '../components/general/SearchableList';
 import {  useSearchParams } from 'react-router-dom';
 import CharacterImage from '../components/units/CharacterImage';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
 import { useAuth } from '../store/useAuth';
+import {
+  MDXEditor,
+  headingsPlugin,
+  listsPlugin,
+  quotePlugin,
+  thematicBreakPlugin,
+  linkPlugin,
+  markdownShortcutPlugin,
+  diffSourcePlugin,
+  DiffSourceToggleWrapper,
+  toolbarPlugin,
+  UndoRedo,
+  BlockTypeSelect,
+  BoldItalicUnderlineToggles,
+  ListsToggle,
+  CreateLink
+} from '@mdxeditor/editor';
+import '@mdxeditor/editor/style.css'
+import ReactMarkdown from 'react-markdown';
+
 
 export function twcountersLoader({params, request}){
   
@@ -80,9 +98,37 @@ export default function TWCounters() {
           </div>
       </div>
       {character.base_id !== "" && <CharacterImage character={character} centreImage="false"/>}
-      {adminMode == false && <div dangerouslySetInnerHTML={{__html: character.counters}}></div>}
+      {adminMode == false && <ReactMarkdown>{character.counters}</ReactMarkdown>}
       {adminMode == true && <div className='mt-1'>
-        <ReactQuill theme="snow" value={adminCounter} onChange={setAdminCounter}/>
+        <MDXEditor
+                    markdown={adminCounter}
+                    onChange={(markdown) => setAdminCounter(markdown)}
+                    plugins={[
+                      headingsPlugin(),
+                      listsPlugin(),
+                      quotePlugin(),
+                      thematicBreakPlugin(),
+                      linkPlugin(),
+                      markdownShortcutPlugin(),
+        
+                      diffSourcePlugin({
+                        viewMode: 'rich-text',
+                        diffMarkdown: adminCounter
+                      }),
+        
+                      toolbarPlugin({
+                        toolbarContents: () => (
+                         <DiffSourceToggleWrapper>
+                            <UndoRedo />
+                            <BlockTypeSelect />
+                            <BoldItalicUnderlineToggles />
+                            <ListsToggle />
+                            <CreateLink />
+                          </DiffSourceToggleWrapper>
+                        )
+                      })
+                    ]}
+                  />
         <button className="btn btn-primary mt-1" onClick={saveTWCounter}>Save</button>
       </div>}
       
