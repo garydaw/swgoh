@@ -4,7 +4,6 @@ import { useLoaderData, useRevalidator } from 'react-router';
 import SearchableList from '../components/general/SearchableList';
 import {  useSearchParams } from 'react-router-dom';
 import CharacterImage from '../components/units/CharacterImage';
-import 'react-quill/dist/quill.snow.css';
 import { useAuth } from '../store/useAuth';
 import {
   MDXEditor,
@@ -21,8 +20,7 @@ import {
   BlockTypeSelect,
   BoldItalicUnderlineToggles,
   ListsToggle,
-  CreateLink,
-  InsertThematicBreak
+  CreateLink
 } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css'
 import ReactMarkdown from 'react-markdown';
