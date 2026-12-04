@@ -1,6 +1,8 @@
 
 import {
   ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
   EmbedBuilder,
   StringSelectMenuBuilder,
   MessageFlags
@@ -53,6 +55,26 @@ export async function handleTWInteraction(interaction) {
 
       return true;
     }
+
+    if (interaction.isButton()) {
+
+        if (interaction.customId === 'publish_tw_counter') {
+
+            const embed = interaction.message.embeds[0];
+
+            await interaction.channel.send({
+                embeds: [EmbedBuilder.from(embed)]
+            });
+
+            await interaction.update({
+                content: '✅ Counter published to the channel.',
+                embeds: [],
+                components: []
+            });
+
+            return;
+        }
+    }
     
 
     } catch (error) {
@@ -90,15 +112,28 @@ async function getCountersFromAPI(interaction, page) {
 }
 
 async function getCharacterCounter(interaction, baseId) {
-  const counter = await apiRequest(`/tw/counter/${baseId}`);
+    const counter = await apiRequest(`/tw/counter/${baseId}`);
 
-  const description = counter.counter.replace(/^#{1,6}\s*/gm, '');
-  const embed = new EmbedBuilder()
-    .setTitle(`${counter.character_name} TW Counter`)
-    .setDescription(description)
-    .setColor(0x00AE86);
+    const description = counter.counter.replace(/^#{1,6}\s*/gm, '');
 
-  await interaction.editReply({ embeds: [embed] });
+    const embed = new EmbedBuilder()
+        .setTitle(`${counter.character_name} TW Counter`)
+        .setDescription(description)
+        .setColor(0x00AE86);
+
+    const button = new ButtonBuilder()
+        .setCustomId('publish_tw_counter')
+        .setLabel('Make Public')
+        .setStyle(ButtonStyle.Success)
+        .setEmoji('📢');
+
+    const row = new ActionRowBuilder()
+        .addComponents(button);
+
+    await interaction.editReply({
+        embeds: [embed],
+        components: [row]
+    });
 }
 
 async function showTWCounterSelectMenu(interaction, counters) {
