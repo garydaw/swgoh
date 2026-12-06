@@ -195,73 +195,14 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
       ]
     },
     {
-      name: "PKHO",
-      units: [
-        { base_id: "GLHONDO" },
-        { base_id: "VANE" },
-        { base_id: "SM33", omi: ["specialskill_SM3301", "specialskill_SM3302", "uniqueskill_SM3301"] },
-        { base_id: "CAPTAINSILVO" },
-        { base_id: "BRUTUS", omi: ["uniqueskill_BRUTUS01"] }
-      ]
-    },
-    {
       name: "REY",
       units: [
         { base_id: "GLREY" },
         { base_id: "BENSOLO" },
-        { base_id: "FULCRUMAHSOKA", omi: ["uniqueskill_FULCRUMAHSOKA01"] },
-        { base_id: "CALKESTIS", omi: ["uniqueskill_CALKESTIS01"] },
-        { base_id: "50RT" }
-      ]
-    },
-    {
-      name: "JABBA",
-      units: [
-        { base_id: "JABBATHEHUTT" },
-        { base_id: "BOUSHH" },
-        { base_id: "KRRSANTAN" },
-        { base_id: "EMBO", omi: ["uniqueskill_EMBO01"] },
-        { base_id: "UNDERCOVERLANDO", omi: ["uniqueskill_UNDERCOVERLANDO01"] }
-      ]
-    },
-    {
-      name: "LV",
-      units: [
-        { base_id: "LORDVADER" },
-        { base_id: "APPO" },
-        { base_id: "OPERATIVE" },
-        { base_id: "DISGUISEDCLONETROOPER", omi: ["uniqueskill_DISGUISEDCLONETROOPER01"] },
-        { base_id: "SCORCH" }
-      ]
-    },
-    {
-      name: "STRANGER",
-      units: [
-        { base_id: "STRANGER" },
-        { base_id: "STARKILLER" },
-        { base_id: "MAULHATEFUELED", omi: ["uniqueskill_MAULHATEFUELED01", "specialskill_MAULHATEFUELED02", "specialskill_MAULHATEFUELED01"] },
-        { base_id: "VISASMARR" },
-        { base_id: "JUHANI", omi: ["uniqueskill_juhani01"] }
-      ]
-    },
-    {
-      name: "PALPATINE",
-      units: [
-        { base_id: "EMPERORPALPATINE" },
-        { base_id: "VADERDUELSEND" },
-        { base_id: "MARAJADE", omi: ["uniqueskill_MARAJADE01"] },
-        { base_id: "GRANDMOFFTARKIN" },
-        { base_id: "ROYALGUARD" }
-      ]
-    },
-    {
-      name: "STARKILLER with JUHANI",
-      units: [
-        { base_id: "EMPERORPALPATINE" },
-        { base_id: "STARKILLER" },
-        { base_id: "MARAJADE" },
-        { base_id: "VISASMARR" },
-        { base_id: "JUHANI" }
+        { base_id: "50RT" },
+        { base_id: "L3_37" },
+        { base_id: "REYJEDITRAINING" },
+        
       ]
     },
     {
@@ -271,27 +212,17 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
         { base_id: "MORGANELSBETH" },
         { base_id: "NIGHTTROOPER" },
         { base_id: "DEATHTROOPERPERIDEA", omi: ["specialskill_DEATHTROOPERPERIDEA01"] },
-        { base_id: "MERRIN" }
+        { base_id: "NIGHTSISTERSPIRIT" }
       ]
     },
     {
-      name: "QUADME",
+      name: "STARKILLER with JUHANI",
       units: [
-        { base_id: "QUEENAMIDALA" },
-        { base_id: "PADAWANOBIWAN" },
-        { base_id: "MASTERQUIGON", omi: ["uniqueskill_MASTERQUIGON01"] },
-        { base_id: "BADBATCHECHO" },
-        { base_id: "SHAAKTI" }
-      ]
-    },
-    {
-      name: "REVA",
-      units: [
-        { base_id: "THIRDSISTER" },
-        { base_id: "GRANDINQUISITOR", omi: ["specialskill_GRANDINQUISITOR02", "uniqueskill_GRANDINQUISITOR01"] },
-        { base_id: "SEVENTHSISTER" },
-        { base_id: "FIFTHBROTHER" },
-        { base_id: "EIGHTHBROTHER" }
+        { base_id: "EMPERORPALPATINE" },
+        { base_id: "MARAJADE" },
+        { base_id: "STARKILLER" },
+        { base_id: "JUHANI" },
+        { base_id: "JUHANI", omi: ["uniqueskill_juhani01"] }
       ]
     },
     {
@@ -305,6 +236,47 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
       ]
     },
     {
+      name: "GENERAL GRIEVOUS",
+      units: [
+        { base_id: "GRIEVOUS" },
+        { base_id: "B1BATTLEDROIDV2" },
+        { base_id: "B2SUPERBATTLEDROID" },
+        { base_id: "DROIDEKA", omi: ["uniqueskill_DROIDEKA01"] },
+        { base_id: "MAGNAGUARD" }
+      ]
+    },
+    {
+      name: "LV",
+      units: [
+        { base_id: "LORDVADER" },
+        { base_id: "APPO" },
+        { base_id: "DISGUISEDCLONETROOPER", omi: ["uniqueskill_DISGUISEDCLONETROOPER01"] },
+        { base_id: "OPERATIVE" },
+        { base_id: "SCORCH" }
+      ]
+    },
+    {
+      name: "PKHO",
+      units: [
+        { base_id: "GLHONDO" },
+        { base_id: "BRUTUS", omi: ["uniqueskill_BRUTUS01"] },
+        { base_id: "CAPTAINSILVO" },
+        { base_id: "SM33", omi: ["specialskill_SM3301", "specialskill_SM3302", "uniqueskill_SM3301"] },
+        { base_id: "VANE" }
+        
+      ]
+    },
+    {
+      name: "JABBA",
+      units: [
+        { base_id: "JABBATHEHUTT" },
+        { base_id: "BOUSHH" },
+        { base_id: "UNDERCOVERLANDO", omi: ["uniqueskill_UNDERCOVERLANDO01"] },
+        { base_id: "KRRSANTAN" },
+        { base_id: "EMBO", omi: ["uniqueskill_EMBO01"] }
+      ]
+    },
+    {
       name: "DTMG",
       units: [
         { base_id: "MOFFGIDEONS3", omi: ["specialskill_MOFFGIDEONS301", "leaderskill_MOFFGIDEONS3", "uniqueskill_MOFFGIDEONS301"] },
@@ -315,13 +287,43 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
       ]
     },
     {
+      name: "QUADME",
+      units: [
+        { base_id: "QUEENAMIDALA" },
+        { base_id: "PADAWANOBIWAN" },
+        { base_id: "MASTERQUIGON", omi: ["uniqueskill_MASTERQUIGON01"] },
+        { base_id: "BADBATCHECHO" },
+        { base_id: "SHAAKTI" }
+      ]
+    },
+    {
+      name: "CERE",
+      units: [
+        { base_id: "CEREJUNDA" },
+        { base_id: "TARONMALICOS" },
+        { base_id: "CALKESTIS", omi: ["uniqueskill_CALKESTIS01"] },
+        { base_id: "FULCRUMAHSOKA", omi: ["uniqueskill_FULCRUMAHSOKA01"] },
+        { base_id: "KYLORENUNMASKED" }
+      ]
+    },
+    {
+      name: "MACEWINDU",
+      units: [
+        { base_id: "JEDIMASTERMACEWINDU" },
+        { base_id: "JOCASTANU" },
+        { base_id: "DEPABILLABA" },
+        { base_id: "VANGUARDTEMPLEGUARD" },
+        { base_id: "AAYLASECURA" }
+      ]
+    },
+    {
       name: "BFSOJ",
       units: [
         { base_id: "BOBAFETTSCION", omi: ["uniqueskill_BOBAFETTSCION01", "specialskill_BOBAFETTSCION01", "leaderskill_BOBAFETTSCION"] },
         { base_id: "FENNECSHAND" },
         { base_id: "ASAJJDARKDISCIPLE" },
-        { base_id: "4LOM" },
-        { base_id: "ZUCKUSS" }
+        { base_id: "GREEFKARGA" },
+        { base_id: "4LOM" }
       ]
     },
     {
@@ -330,28 +332,18 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
         { base_id: "TRENCH", omi: ["basicskill_TRENCH", "leaderskill_TRENCH", "uniqueskill_TRENCH01"] },
         { base_id: "JANGOFETT" },
         { base_id: "WATTAMBOR" },
-        { base_id: "NUTEGUNRAY" },
-        { base_id: "COUNTDOOKU" }
+        { base_id: "COUNTDOOKU" },
+        { base_id: "NUTEGUNRAY" }
       ]
     },
     {
-      name: "GENERAL GRIEVOUS",
+      name: "REVA",
       units: [
-        { base_id: "GRIEVOUS" },
-        { base_id: "MAGNAGUARD" },
-        { base_id: "B2SUPERBATTLEDROID" },
-        { base_id: "B1BATTLEDROIDV2" },
-        { base_id: "DROIDEKA", omi: ["uniqueskill_DROIDEKA01"] }
-      ]
-    },
-    {
-      name: "GEONOSIANS",
-      units: [
-        { base_id: "GEONOSIANBROODALPHA" },
-        { base_id: "SUNFAC" },
-        { base_id: "GEONOSIANSOLDIER" },
-        { base_id: "GEONOSIANSPY" },
-        { base_id: "POGGLETHELESSER", omi: ["uniqueskill_POGGLETHELESSER01"] }
+        { base_id: "THIRDSISTER" },
+        { base_id: "GRANDINQUISITOR", omi: ["specialskill_GRANDINQUISITOR02", "uniqueskill_GRANDINQUISITOR01"] },
+        { base_id: "SEVENTHSISTER" },
+        { base_id: "FIFTHBROTHER" },
+        { base_id: "EIGHTHBROTHER" }
       ]
     },
     {
@@ -362,16 +354,6 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
         { base_id: "JARJARBINKS" },
         { base_id: "BOOMADIER" },
         { base_id: "GUNGANPHALANX", omi: ["uniqueskill_GUNGANPHALANX01"] }
-      ]
-    },
-    {
-      name: "CAPTAIN PHASMA",
-      units: [
-        { base_id: "PHASMA", omi: ["leaderskill_PHASMA"] },
-        { base_id: "KYLOREN" },
-        { base_id: "FIRSTORDERTROOPER" },
-        { base_id: "FIRSTORDERSPECIALFORCESPILOT" },
-        { base_id: "FIRSTORDERTIEPILOT" }
       ]
     },
     {
@@ -401,6 +383,7 @@ teams.getExcel = async (ally_code, team_type, includeOmi) => {
   for (let t = 0; t < twTeams.length; t++) {
     let worksheet = workbook.addWorksheet(twTeams[t].name);
     row_count = 1;
+    
     worksheet.getCell("A" + row_count).value = twTeams[t].name;
     setCellStyle(worksheet.getCell("A" + row_count), 14, true, 'center', fills.tw[0], false, 'FFFFFFFF', false);
 
